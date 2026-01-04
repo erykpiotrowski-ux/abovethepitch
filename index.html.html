@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABOVE THE PITCH | Analiza Piłkarska </title>
+  <style>
+    :root{
+      --black:#0b0b0b;--gold:#c9a24d;--green:#1fa84f;--card:#151515;
+    }
+    body{margin:0;font-family:'Segoe UI',Arial;background:var(--black);color:#eaeaea}
+    header{background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.85)),url('387508165_1734897253588101_8276693349901295039_n.png') center/cover no-repeat;color:#fff;padding:110px 20px;text-align:center}
+    header h1{font-size:3rem;letter-spacing:3px}
+    header span{color:var(--gold)}
+    nav{background:#000;display:flex;justify-content:center;flex-wrap:wrap;border-bottom:1px solid #222}
+    nav a{color:#fff;padding:15px 22px;text-decoration:none;font-weight:600;letter-spacing:1px}
+    nav a:hover{background:var(--gold);color:#000}
+    section{padding:70px 20px;max-width:1250px;margin:auto}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+    .card{background:var(--card);padding:35px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+    h2{text-transform:uppercase;letter-spacing:2px;color:var(--gold)}
+    h3{color:#fff}
+    .highlight{color:var(--gold);font-weight:700}
+    button{background:var(--gold);color:#000;border:none;padding:14px 26px;font-size:1rem;font-weight:700;cursor:pointer;border-radius:30px}
+    button:hover{background:#fff}
+    input,textarea,select{width:100%;padding:12px;margin:10px 0;background:#000;color:#fff;border:1px solid #333}
+    iframe{width:100%;height:320px;border-radius:12px}
+    footer{background:#000;color:#777;text-align:center;padding:30px;font-size:.9rem}
+
+    /* MAPA BOISKA */
+    .pitch-wrap{display:flex;justify-content:center}
+    .pitch{position:relative;width:100%;max-width:700px;aspect-ratio:105/68;background:#1b7a3a;border:3px solid #fff;border-radius:8px}
+    .line{position:absolute;background:#fff}
+    .midline{width:2px;height:100%;left:50%}
+    .circle{position:absolute;border:2px solid #fff;border-radius:50%;width:120px;height:120px;top:50%;left:50%;transform:translate(-50%,-50%)}
+    .zone{position:absolute;border:2px dashed rgba(201,162,77,.8);cursor:pointer}
+    .zone:hover{background:rgba(201,162,77,.25)}
+    .zone[data-label]:hover::after{content:attr(data-label);position:absolute;bottom:105%;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:6px 10px;font-size:.8rem;border-radius:6px;white-space:nowrap}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ABOVE <span>THE</span> PITCH</h1>
+  <p>ANALIZA WIDEO ORAZ PROFESJONALNE RAPORTY 
+    <h2>Kluby • Zawodnicy</h2></p>
+</header>
+
+<nav>
+  <a href="#produkt">O NAS</a>
+  <a href="#raport">RAPORT ZAWODNIKA / ZESPOŁU</a>
+  <a href="#wideo">ANALIZA WIDEO</a>
+  <a href="#panel">PANEL ZAWODNIKA</a>
+  <a href="#kontakt">ZAPISZ SIĘ</a>
+</nav>
+
+<!-- SUPABASE & STRIPE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+const supabase = supabase.createClient('SUPABASE_URL','SUPABASE_PUBLIC_KEY');
+const stripe = Stripe('STRIPE_PUBLIC_KEY');
+</script>
+<section id="panel">
+<!-- PANEL KLIENTA + STATUS RAPORTU -->
+  <h2>Panel Klienta</h2>
+  <div class="grid" style="grid-template-columns:2fr 1fr;">
+    <div class="card" id="clientArea" style="display:none;">
+      <h3>Twoje raporty</h3>
+      <ul>
+        <li>📄 Raport PDF – Analiza Zawodnika <span class="highlight">(w realizacji)</span></li>
+        <li>🎥 Analiza wideo – link prywatny</li>
+      </ul>
+      <input type="file" accept="application/pdf" />
+      <input type="url" placeholder="Link do wideo (YouTube – prywatny)" />
+      <button>Dodaj raport</button>
+      <p class="highlight">Status aktualizowany automatycznie po dodaniu plików</p>
+    </div>
+    <div class="card">
+      <h3>Logowanie / Rejestracja</h3>
+      <input id="email" type="email" placeholder="Email" />
+      <input id="password" type="password" placeholder="Hasło" />
+      <button onclick="login()">Zaloguj</button>
+      <button style="margin-left:10px" onclick="register()">Zarejestruj</button>
+      <p id="loginStatus"></p>
+    </div>
+  </div>
+</section>
+<section id="elite">
+  <h2> O Nas</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>ERYK PIOTROWSKI - TRENER UEFA A</h3>
+      <p>Trener z licencją UEFA A Trener z ponad 10. letnim stażem trenerskim, pracujący obecnie w MLKS VICTORIA SULEJÓWEK (od 2025 roku). Praca z rocznikiem U17 oraz U10. W poprzednich klubach ( Mazur Karczew, Legionovia Legionowo) prowadzenie zespołów seniorskich oraz młodzieżowych. Poziom Ligi Okręgowej oraz A-klasy Warszawskiej. W obu tych klubach wspierał pierwszy zespół w analizie, szczególnie analizie przeciwnika.
+
+Doświadczenie zbierał również w Escola Varsovia oraz Barca Academy gdzie spędził łącznie 6 lat i pracował z reprezentacjami roczników w akademii. Brał udział w wielu turniejach ogólnopolskich i międzynarodowych w tym również rozgrywanym w Barcelonie, podczas Barca Academy World Cup(2023).
+
+Swoją specjalizację analityczną zaczął w 2022 roku, co w kolejnych latach zaowocowało zdobyciem między innymi Certyfikatu Barça Innovation Hub – Advanced Football Tactical Analysis. Staże podczas których miał okazje wymieniać doświadczenia ze sztabami drużyn, również w temacie analizy, odbył w klubach: Warta Poznań (EKSTRAKLASA), Red BUll Salzburg (U19), Legii Warszawa (CLJ U19).
+      <ul>
+       
+      </ul>
+    </div>
+    <div class="card">
+      <span class="highlight" "MAPA BOISKA"</span>MAPA BOISKA
+      <p>NACIŚNIJ MNIE</p>
+      <div class="pitch-wrap">
+        <div class="pitch">
+          <div class="line midline"></div>
+          <div class="circle"></div>
+          <div class="zone" data-label="BRONIENIE I FAZY PRZEJŚCIOWE" style="top:5%;left:35%;width:30%;height:25%" onclick="openYT('https://www.youtube.com/watch?v=VIDEO_ID_1&t=30s')"></div>
+          <div class="zone" data-label="KREOWANIE SYTUACJI BRAMKOWYCH" style="top:40%;left:10%;width:30%;height:20%" onclick="openYT('https://www.youtube.com/watch?v=VIDEO_ID_1&t=120s')"></div>
+          <div class="zone" data-label="FINALIZACJA" style="top:40%;left:60%;width:30%;height:20%" onclick="openYT('https://www.youtube.com/watch?v=VIDEO_ID_2&t=210s')"></div>
+        
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="wideo">
+  <h2>Analiza Wideo</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>YouTube – ANALIZA ZESPOŁOWA</h3>
+      <iframe src="https://www.youtube.com/embed/KL9PYnFXZRo" allowfullscreen></iframe>
+    </div>
+    <div class="card">
+      <h3>YouTube – ANALIZA INDYWIDUALNA</h3>
+      <iframe src="https://www.youtube.com/embed/Y6xwG2Rcr1s" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="nagrywanie">
+  <h2>Nagrywanie meczów – DRON</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Dron – MINI 4K / NEO </h3>
+      <p class="highlight">Cena: 120 zł*</p>
+      <ul>
+        <li>Dron usytuowany za bramką drużyny analizowanej lub wzdłuż linii bocznej (podążający za akcją)</li>
+        <li>Nagranie w jakości <strong>4K</strong></li>
+        <li>Możliwe 1–2 minutowe przerwy w nagraniu (wymiana baterii w trakcie meczu)</li>
+      </ul>
+      <h4>Zasady realizacji:</h4>
+      <ul>
+        <li>Ustalenie terminu i lokalizacji meczu – tel: <strong>603 283 864</strong></li>
+        <li>Zapowiedź obecności kamery/drona u organizatora meczu</li>
+        <li>Realizacja: <strong>Warszawa i okolice</strong></li>
+        <li>Nagranie możliwe wyłącznie przy odpowiednich warunkach pogodowych</li>
+        <li>*Koszt dojazdu: <strong>1,15 zł/km</strong></li>
+      </ul>
+      <p class="highlight">Materiał gotowy do analizy wideo, raportu PDF oraz scoutingu</p>
+    </div>
+  </div>
+</section>
+
+<section id="produkt">
+  <h2>INDYWIDUALNA ANALIZA – DRON, KAMERA TAKTYCZNA</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;">
+
+    <!-- ANALIZA INDYWIDUALNA -->
+    <div class="card">
+      <h3>Analiza indywidualna zawodnika</h3>
+      <p>Raport skupiony na rozwoju i potencjale konkretnego zawodnika:</p>
+      <ul>
+        <li>analiza techniczna i taktyczna</li>
+        <li>decyzje boiskowe i pozycjonowanie</li>
+        <li>najlepsze i kluczowe momenty meczu</li>
+        <li>mapy boiskowe + animacje</li>
+        <li>wnioski indywidualne i rekomendacje rozwojowe</li>
+      </ul>
+      <p class="highlight">Raport PDF + analiza wideo (YouTube – timestampy)</p>
+      <button onclick="selectReport('Raport indywidualny')">Zamów analizę indywidualną</button>
+    </div>
+
+    <!-- ANALIZA ZESPOŁOWA -->
+    <div class="card">
+      <h3>Analiza zespołowa</h3>
+      <p>Kompleksowa analiza funkcjonowania drużyny:</p>
+      <ul>
+        <li>organizacja gry w ataku i obronie</li>
+        <li>fazy przejściowe</li>
+        <li>schematy zespołowe i zachowania formacji</li>
+        <li>animacje boiskowe i mapy strefowe</li>
+        <li>wnioski taktyczne dla sztabu</li>
+      </ul>
+      <p class="highlight">Idealne dla klubów, akademii i sztabów szkoleniowych</p>
+      <button onclick="selectReport('Raport zespołowy')">Zamów analizę zespołową</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="cennik">
+  <h2>Pakiety cenowe</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;">
+
+    <!-- PAKIET SREBRNY -->
+    <div class="card">
+      <h3>Pakiet Srebrny</h3>
+      <p class="highlight" style="font-size:1.6rem">350 zł / miesiąc</p>
+      <ul>
+        <li>2 analizy meczu</li>
+        <li>2 spotkania online w miesiącu</li>
+        <li>Raport PDF + analiza wideo</li>
+        <li>Mapy boiskowe i timestampy YouTube</li>
+      </ul>
+      <p><strong>Warunki:</strong></p>
+      <ul>
+        <li>Cena obowiązuje przy zakupie pakietu na całą rundę (min. 5 miesięcy)</li>
+        <li>Runda wiosenna lub jesienna</li>
+        <li>Jednorazowy zakup: <strong>450 zł</strong></li>
+      </ul>
+      <button onclick="selectReport('Raport zespołowy')">Wybierz pakiet Srebrny</button>
+    </div>
+
+    <!-- PAKIET ZŁOTY -->
+    <div class="card" style="border:2px solid var(--gold)">
+      <h3>Pakiet Złoty</h3>
+      <p class="highlight" style="font-size:1.6rem">600 zł / miesiąc</p>
+      <ul>
+        <li>4 analizy meczu</li>
+        <li>4 spotkania online w miesiącu</li>
+        <li>Raporty PDF ELITE</li>
+        <li>Rozszerzona analiza wideo + mapa boiska</li>
+      </ul>
+      <p><strong>Warunki:</strong></p>
+      <ul>
+        <li>Cena obowiązuje przy zakupie pakietu na całą rundę (min. 5 miesięcy)</li>
+        <li>Runda wiosenna lub jesienna</li>
+        <li>Jednorazowy zakup: <strong>750 zł</strong></li>
+      </ul>
+      <button onclick="selectReport('Raport zespołowy')">Wybierz pakiet Złoty</button>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section id="pdf-template">
+  <h2>Raport PDF – szablon i przykład</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;">
+
+    <!-- SZABLON RAPORTU -->
+    <div class="card">
+      <h3>Szablon raportu ABOVE THE PITCH</h3>
+      <ol>
+        <li>Dane zawodnika / zespołu</li>
+        <li>Profil pozycyjny i rola boiskowa</li>
+        <li>Analiza techniczna (mocne / słabe strony)</li>
+        <li>Analiza taktyczna (zachowania, decyzje)</li>
+        <li>Mapy boiskowe + kadry wideo</li>
+        <li>Wnioski końcowe i rekomendacje</li>
+        <li>Ocena potencjału (skala / opis)</li>
+      </ol>
+      <p class="highlight">Stały layout • branding ELITE • gotowe pod scouting</p>
+    </div>
+
+    <!-- PRZYKŁAD RAPORTU -->
+    <div class="card">
+      <h3>Przykład raportu (PDF)</h3>
+      <p><strong>Format:</strong> PDF (wersja ELITE)</p>
+      <p><strong>Zawartość:</strong></p>
+      <ul>
+        <li>klikalne timestampy YouTube</li>
+        <li>mapa boiska (strefy działań)</li>
+        <li>kadry z drona / kamery taktycznej</li>
+        <li>wnioski indywidualne lub zespołowe</li>
+      </ul>
+      <p class="highlight">Raport gotowy do wysłania do klubu, agenta lub akademii</p>
+      <button>Pobierz przykładowy raport</button>
+    </div>
+
+  </div>
+</section>
+</section>
+  
+
+<script>
+  function openYT(url){
+    window.open(url,'_blank');
+  }
+  function login() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const status = document.getElementById('loginStatus');
+    const area = document.getElementById('clientArea');
+    if(email === 'client@abovethepitch.com' && password === 'atp123') {
+      status.innerHTML = 'Zalogowano pomyślnie';
+      status.style.color = '#1fa84f';
+      area.style.display = 'block';
+    } else {
+      status.innerHTML = 'Błędny email lub hasło';
+      status.style.color = 'red';
+    }
+  }
+  function register(){
+    document.getElementById('loginStatus').innerHTML='Konto utworzone (tryb demo)';
+    document.getElementById('loginStatus').style.color='#c9a24d';
+  }
+  function selectReport(type){
+    document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});
+    const select = document.getElementById('reportType');
+    if(select){ select.value = type; }
+    document.getElementById('hiddenReportType').value = type;
+    document.getElementById('hiddenSource').value = type === 'Raport indywidualny' ? 'Analiza indywidualna' : 'Analiza zespołowa';
+  }
+
+  function syncHidden(){
+    const val = document.getElementById('reportType').value;
+    document.getElementById('hiddenReportType').value = val;
+  }
+
+  function submitForm(e){
+    e.preventDefault();
+    alert('Formularz wysłany (demo). Dane mogą trafić do Email / Sheets / CRM');
+  }
+
+  function(type){
+    document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});
+    const select = document.getElementById('reportType');
+    if(select){
+      select.value = type;
+    }
+  }
+</script>
+
+
+<section id="kontakt">
+<!-- FORMULARZ PODPIĘTY POD BACKEND -->
+  <h2>Zgłoszenie do analizy</h2>
+  <div class="card">
+    <form onsubmit="submitForm(event)">
+      <input type="hidden" id="hiddenReportType" name="typ_raportu" />
+      <input type="hidden" id="hiddenSource" name="zrodlo_klikniecia" />
+      <input type="text" placeholder="Imię i nazwisko / Klub" required />
+      <input type="email" placeholder="Email" required />
+      <select id="reportType" onchange="syncHidden()">
+        <option>Raport indywidualny</option>
+        <option>Raport zespołowy</option>
+        <option>Scouting</option>
+      </select>
+      <input type="url" placeholder="Link do wideo (YouTube / Vimeo)" />
+      <textarea rows="5" placeholder="Dodatkowe informacje"></textarea>
+      <button type="submit">Wyślij zgłoszenie</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 ABOVE THE PITCH | Analysis Beyond the Game</p>
+</footer>
+
+<!-- PANEL ADMINA -->
+<section id="admin" style="background:#000">
+  <h2>Panel Admina – ABOVE THE PITCH</h2>
+  <div class="card">
+    <input type="text" placeholder="ID raportu" />
+    <input type="file" accept="application/pdf" />
+    <input type="url" placeholder="Link YouTube (prywatny)" />
+    <button>Upload raportu</button>
+    <p class="highlight">Zmiana statusu → GOTOWY (automatyczna)</p>
+  </div>
+</section>
+
+<!-- PŁATNOŚCI -->
+<section id="platnosci">
+  <h2>Płatności</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Płatność online</h3>
+      <button onclick="pay(440)">Stripe – Pakiet Srebrny</button>
+      <button onclick="pay(800)">Stripe – Pakiet Złoty</button>
+    </div>
+    <div class="card">
+      <h3>Przelew tradycyjny</h3>
+      <p>Po zaksięgowaniu raport zostanie automatycznie aktywowany</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
